@@ -4,7 +4,7 @@
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:nvidia_a100-sxm4-40gb:1
 #SBATCH --mem=12G
-#SBATCH --time=01:00:00
+#SBATCH --time=01:30:00
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=EMAIL
 #SBATCH --output=/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/outputs_slurm/llama/out/slurm-%j.out
@@ -27,7 +27,8 @@ WORKDIR="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/models"
 # MODEL DIRS
 # MODEL_DIR="/work/Kimi/Kimi-Linear-48B-A3B-Instruct-Q8_0.gguf" # Kimi-Linear
 # MODEL_DIR="/work/Coding-models/Qwen3-Coder-Next-Q4_K_M.gguf" # QwenCoder
-MODEL_DIR="/work/Qwen/Qwen3.8-27B-UD-IQ2_XXS.gguf" # Normal Model
+# MODEL_DIR="/work/Qwen/Qwen3.8-27B-UD-IQ2_XXS.gguf" # Normal Modeli
+MODEL_DIR="/work/Qwen/Qwen3.5-9B-UD-Q8_K_XL.gguf"
 
 echo "========================================"
 echo "Ollama Slurm Job"

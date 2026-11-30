@@ -5,7 +5,7 @@
 #SBATCH --mem=8G
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
-#SBATCH --time=01:00:00
+#SBATCH --time=01:30:00
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=afula.allan.wanjala@hallgato.sze.h
 #SBATCH --output=/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/outputs_slurm/tau-bench/out/slurm-%j.out
@@ -22,9 +22,10 @@ module load apptainer
 # --------------------------------------------------
 
 # SIF="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/apptainer-images/tau-bench.sif"
-SIF="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/apptainer-images/tau2.sif"
+# SIF="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/apptainer-images/tau2.sif"
+SIF="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/apptainer-images/tau2_1.1.sif"
 INSTANCE="tau-bench-${SLURM_JOB_ID}"
-TAU_DIR="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/crm-environment/tau2-bench-copy"
+TAU_DIR="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/crm-environment/tau2-bench"
 TAU_CONTAINER_DIR="/workspace/tau2-bench"
 
 echo "========================================"
