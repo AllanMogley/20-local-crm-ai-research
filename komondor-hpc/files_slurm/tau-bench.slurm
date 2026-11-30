@@ -25,7 +25,7 @@ module load apptainer
 # SIF="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/apptainer-images/tau2.sif"
 SIF="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/komondor-hpc/apptainer-images/tau2_1.1.sif"
 INSTANCE="tau-bench-${SLURM_JOB_ID}"
-TAU_DIR="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/crm-environment/tau2-bench-copy"
+TAU_DIR="/home/nr_szww/nr_szetdk/allan_wanjala/komondor-hpc/crm-environment/tau2-bench"
 TAU_CONTAINER_DIR="/workspace/tau2-bench"
 
 echo "========================================"
