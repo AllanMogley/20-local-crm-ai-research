@@ -18,4 +18,4 @@ apptainer-images
 models
 uv.lock
 
-twenty-apps-volumes/postgres
+crm-environment/twenty-apps-volumes/postgres/
