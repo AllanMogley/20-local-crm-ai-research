@@ -41,9 +41,19 @@ scripts/                          Helper scripts
 ## 1. Clone the repository
 
 ```bash
-git clone --recurse-submodules https://github.com/AllanMogley/20-local-crm-ai-research.git
+git clone https://github.com/AllanMogley/20-local-crm-ai-research.git
 cd 20-local-crm-ai-research
 ```
+
+The submodules use SSH remotes (`openwebui`, `crm-environment/tau2-bench`,
+`crm-environment/twenty-crm`). If you have access, initialise them with:
+
+```bash
+git submodule update --init --recursive
+```
+
+The harness source can also be cloned separately from
+<https://github.com/AllanMogley/23-tau2-bench>.
 
 ## 2. Start Twenty CRM
 
@@ -53,7 +63,10 @@ Create the shared Docker network once (skip if it already exists):
 docker network create docker_crm
 ```
 
-Start the CRM stack:
+Start the CRM stack. Copy `.env.example` to `.env` first and fill in the
+values; the config compose file reads `APP_SECRET`, `POSTGRES_PASSWORD`,
+`ENCRYPTION_KEY`, `FALLBACK_ENCRYPTION_KEY`, `PG_DATABASE_URL` and `REDIS_URL`
+from the environment.
 
 ```bash
 SERVER_URL=http://localhost:3000 \
@@ -138,6 +151,22 @@ ten-task run.
 - `harness/runs/<run>/task_<id>/trial_<n>/simulation.json` — transcript and reward.
 - `harness/runs/<run>/task_<id>/trial_<n>/meta.json` — provider, model, seeds, timing.
 - `harness/results/<model>/task_table_*.md` — per-model task table.
+
+## Release artifacts
+
+- `crm-environment/tau2-bench-results/failures_to_code_final.csv` — corrected
+  F7 coding worksheet with `coder`, `reviewed` and `evidence` columns.
+- `crm-environment/tau2-bench-results/failure_distribution_final.md` —
+  corrected aggregate: F4 13 / F5 75 / F6 80 / F7 4.
+- `RELEASE.md` — release inventory, analysis commands and known gaps.
+- `LICENSE` — MIT for code.
+- `LICENSE-DATA` — CC BY 4.0 for logs, tasks and fixtures.
+
+## Licence
+
+Code is released under the MIT licence (`LICENSE`). Logs, task definitions and
+fixtures are released under CC BY 4.0 (`LICENSE-DATA`). The τ²-bench fork keeps
+Sierra's MIT notice.
 
 ## Research context
 
