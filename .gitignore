@@ -1,4 +1,5 @@
 *.env*
+!.env.example
 *.sif
 *.out
 *.err
@@ -19,3 +20,7 @@ models
 uv.lock
 
 crm-environment/twenty-apps-volumes/postgres/
+
+# Local runtime data and secrets
+twenty-apps-volumes/
+.env
