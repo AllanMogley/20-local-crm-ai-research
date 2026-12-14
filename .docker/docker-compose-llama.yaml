@@ -1,0 +1,26 @@
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan
+    container_name: llama
+    ports:
+      - "8080:8080"
+    volumes:
+      - /mnt/my-space/1-ai-agents/1-models/2-llama_cpp:/models
+    # entrypoint:
+      # - /app/llama-server
+    command:
+      - -m
+      - /models/Qwen/Qwen3.8-27B-UD-Q8_K_L.gguf
+      - --split-mode
+      - layer
+      - --tensor-split
+      - "1,1"
+      - -ngl
+      - "60"
+      - --jinja
+      - -rea
+      - off
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
